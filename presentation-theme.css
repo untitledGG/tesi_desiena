@@ -1,0 +1,194 @@
+/* Shared visual language from slide 2. Layout and sequence logic stay in their own stylesheets. */
+.uncertainty-visual-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:center}
+.uncertainty-visual-layout figure{padding:12px}
+.uncertainty-visual-layout figure img{display:block;width:100%;height:46vh;object-fit:contain}
+.uncertainty-visual-layout figcaption{font-size:clamp(11px,.9vw,14px);line-height:1.4;color:var(--muted);margin-top:10px}
+.uncertainty-visual-layout .uncertainty-steps{margin:0}
+.uncertainty-visual-layout .uncertainty-steps li{padding-bottom:14px}
+.uncertainty-visual-layout .uncertainty-steps p{font-size:clamp(13px,1vw,16px)}
+.uncertainty-visual-layout .uncertainty-steps .fouling-equation{font-size:clamp(17px,1.35vw,22px)}
+@media(max-width:800px){.uncertainty-visual-layout{grid-template-columns:1fr}}
+.setup-comparison-unified{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px;align-items:center}
+.setup-comparison-plots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.setup-comparison-plots .cultivation-panel{padding:10px}
+.setup-comparison-plots img{display:block;width:100%;height:39vh;object-fit:contain}
+.setup-comparison-plots figcaption{font-size:clamp(11px,.9vw,14px);line-height:1.4;color:var(--muted);margin-top:10px}
+.setup-comparison-unified .load-path{margin-top:0}
+.setup-comparison-unified .load-path li{padding-bottom:16px}
+@media(max-width:800px){.setup-comparison-unified{grid-template-columns:1fr}}
+.lantern-setup-facts .measurement-compact-note{font-size:clamp(11px,.9vw,14px);line-height:1.35;margin-top:6px}
+.lantern-setup-facts .experiment-row{padding-bottom:12px}
+.setup-comparison-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.setup-comparison-layout figure img{display:block;width:100%;height:49vh;object-fit:contain}
+.setup-comparison-layout figcaption{font-size:clamp(12px,1vw,16px);color:var(--muted);line-height:1.4;margin-top:10px}
+.setup-comparison-layout .load-path{margin-top:0}
+.setup-comparison-layout .load-path li{padding-bottom:16px}
+.setup-comparison-final.fragment{display:none;transform:none}
+.setup-comparison-final.visible{display:grid}
+.setup-comparison-slide:has(.setup-comparison-final.visible) .setup-comparison-first{display:none}
+@media(max-width:800px){.setup-comparison-layout{grid-template-columns:1fr}}
+@media print{.setup-comparison-slide .setup-comparison-layout{display:grid!important;opacity:1!important;break-inside:avoid;margin-bottom:20px}}
+.conclusion-points{max-width:1050px;margin-top:24px}
+.conclusion-points li{padding-bottom:32px}
+.conclusion-points strong{font-size:clamp(20px,2vw,30px);line-height:1.3}
+.conclusion-points p{font-size:clamp(16px,1.5vw,23px);line-height:1.55;margin-top:12px}
+.fouling-unified{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.fouling-photos{display:grid;gap:8px}
+.fouling-photos .cultivation-panel{padding:5px 8px}
+.fouling-photos img{display:block;width:100%;height:29vh;object-fit:contain}
+.fouling-photos figcaption{font-size:clamp(11px,.95vw,15px);color:var(--muted);margin-top:6px;line-height:1.3}
+.fouling-intro{font-size:clamp(14px,1.15vw,18px);line-height:1.45;margin:0 0 14px;color:var(--muted)}
+.fouling-intro b{color:var(--ink)}
+.fouling-explanation .load-path{margin-top:0}
+.fouling-explanation .fouling-equation{font-size:clamp(18px,1.6vw,25px)}
+.fouling-explanation .fouling-table{margin-top:14px}
+@media(max-width:800px){.fouling-unified{grid-template-columns:1fr}}
+.measurement-uncertainty.fragment{display:none;transform:none}
+.measurement-uncertainty.visible{display:block}
+.lantern-setup-slide:has(.measurement-uncertainty.visible) .lantern-setup-overview{display:none}
+.uncertainty-steps{max-width:1100px;margin:20px auto 0}
+.uncertainty-steps li{padding-bottom:20px}
+.uncertainty-steps .fouling-equation{font-size:clamp(19px,1.7vw,26px);margin:8px 0}
+@media print{.lantern-setup-slide .lantern-setup-overview{display:grid!important}.lantern-setup-slide .measurement-uncertainty{display:block!important;opacity:1!important;break-inside:avoid;margin-top:24px}}
+.lantern-chart-grid,.lantern-render-grid{display:grid;gap:18px}
+.lantern-chart-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lantern-render-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lantern-results-slide figure{margin:0;padding:14px;background:white;border:1px solid var(--line);border-radius:14px;min-width:0}
+.lantern-results-slide figure h3{font-size:clamp(19px,1.7vw,26px);margin:0 0 12px}
+.lantern-results-slide figure img{display:block;width:100%;object-fit:contain}
+.lantern-chart-grid img{height:33vh}
+.lantern-render-grid img{height:45vh}
+.lantern-results-slide figcaption{font-size:clamp(13px,1vw,17px);color:var(--muted);margin-top:10px}
+.results-reading{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.results-reading li{padding-bottom:0;border-left-color:transparent}
+.results-caveat{font-size:clamp(12px,1vw,16px);color:var(--muted);line-height:1.45;margin:18px 0 0}
+.lantern-results-charts.fragment{display:none;transform:none}
+.lantern-results-charts.visible{display:block}
+.lantern-results-slide:has(.lantern-results-charts.visible) .lantern-results-renders{display:none}
+@media(max-width:800px){.lantern-chart-grid,.lantern-render-grid,.results-reading{grid-template-columns:1fr}}
+@media print{.lantern-results-slide .lantern-results-charts,.lantern-results-slide .lantern-results-renders{display:block!important;opacity:1!important;break-inside:avoid;margin-bottom:20px}}
+.fouling-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:32px;align-items:center}
+.fouling-layout figure img{display:block;width:100%;height:48vh;object-fit:contain}
+.fouling-layout figcaption{font-size:clamp(12px,1vw,16px);line-height:1.4;margin-top:12px;color:var(--muted)}
+.fouling-calculation.fragment{display:none;transform:none}
+.fouling-calculation.visible{display:grid}
+.fouling-slide:has(.fouling-calculation.visible) .fouling-overview{display:none}
+.fouling-equation{font-family:Cambria,'Cambria Math',serif;font-size:clamp(19px,1.8vw,27px);margin:10px 0;color:var(--ink)}
+.fouling-small{font-size:clamp(12px,1vw,16px);line-height:1.5;color:var(--muted);margin:16px 0 0}
+.fouling-table{border-collapse:collapse;width:100%;font-size:clamp(14px,1.15vw,18px);margin-top:18px;font-variant-numeric:tabular-nums}
+.fouling-table caption{text-align:left;font-weight:600;padding-bottom:8px}
+.fouling-table th,.fouling-table td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line)}
+.fouling-table th:first-child{text-align:left}
+.fouling-table thead{background:#e9f3f6}
+@media(max-width:800px){.fouling-layout{grid-template-columns:1fr}}
+@media print{.fouling-slide .fouling-layout{display:grid!important;opacity:1!important;break-inside:avoid;margin-bottom:20px}}
+.slide:not(.cover) .eyebrow{margin-bottom:14px}
+.slide:not(.cover) h2{font-size:clamp(28px,3.5vw,52px);margin-bottom:16px;color:var(--ink)}
+.slide:not(.cover) h3{color:var(--ink)}
+.validation-setup-schema{background:white;border:1px solid var(--line);border-radius:14px;padding:14px}
+.validation-setup .validation-facts{display:block;background:transparent;border:0;border-radius:0;padding:0 0 0 8px}
+.validation-facts .load-path{margin:0}
+.validation-facts .load-path p{margin:6px 0 0;color:var(--muted);font-size:clamp(14px,1.15vw,18px);line-height:1.45}
+.validation-math{border-top:0;gap:20px;padding-top:6px}
+.validation-math>p{background:white;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0;line-height:1.5;color:var(--muted)}
+.validation-math>p>b:first-child{display:inline-block;color:var(--ink);margin-bottom:5px}
+.validation-net-table caption{color:var(--ink);padding:8px 0}
+.validation-net-table thead{background:#e9f3f6}
+.validation-net-table th,.validation-net-table td{border-bottom-color:var(--line)}
+.validation-results-figures figure{background:white;border:1px solid var(--line);border-radius:14px;padding:10px;overflow:hidden}
+.validation-results-figures figcaption{color:var(--ink);font-weight:600}
+.tool-shot{border:1px solid var(--line);background:white}
+.tool-step>div:last-child{position:relative;border-left:2px solid var(--line);padding-left:28px;margin-left:14px}
+.tool-step>div:last-child::before{position:absolute;left:-15px;top:0;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:white;font-size:14px;font-weight:600}
+.tool-first>div:last-child::before{content:'1'}
+.tool-second>div:last-child::before{content:'2'}
+.tool-third>div:last-child::before{content:'3'}
+.tool-step h3{font-size:clamp(19px,1.7vw,26px);margin:0 0 10px}
+.tool-step p{font-size:clamp(14px,1.15vw,18px);line-height:1.45;margin:6px 0 0}
+.lantern-setup-layout>img{border:1px solid var(--line);border-radius:14px}
+.lantern-setup-facts{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0 0 0 8px;counter-reset:experiment}
+.experiment-header{padding:0 0 18px 14px}
+.experiment-header h3{font-size:clamp(22px,2vw,30px)}
+.experiment-scale{background:#e9f3f6;border-radius:8px}
+.experiment-row{display:block;position:relative;counter-increment:experiment;border-top:0;border-left:2px solid var(--line);margin-left:14px;padding:0 0 18px 42px}
+.experiment-row::before{content:counter(experiment);position:absolute;left:-15px;top:-2px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:white;font-size:14px;font-weight:600}
+.experiment-symbol{display:none}
+.experiment-row h4{font-size:clamp(16px,1.3vw,20px);line-height:1.3}
+.lantern-setup-facts p{font-size:clamp(14px,1.15vw,18px);line-height:1.45;margin:6px 0 0}
+.experiment-configs{border:0;padding:0 0 0 56px}
+.experiment-tags span,.experiment-tags span:nth-child(2),.experiment-tags span:nth-child(3){background:#e9f3f6;color:var(--blue);border-radius:6px}
+.cards{counter-reset:card;gap:24px}
+.cards article{counter-increment:card;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:none;padding:22px}
+.cards article::before{content:counter(card);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:white;font-size:14px;font-weight:600}
+.cards h3{font-size:clamp(19px,1.7vw,26px)}
+.cards p{font-size:clamp(14px,1.15vw,18px);line-height:1.45}
+.closing>.lead{font-size:clamp(17px,1.6vw,24px);line-height:1.5;border-left:2px solid var(--line);padding-left:24px}
+@media(max-width:700px){.validation-setup .validation-facts{padding-top:12px}.validation-math{grid-template-columns:1fr}.tool-step>div:last-child{margin-top:12px}}
+@media print{.slide:not(.cover) h2{font-size:26pt}.validation-math>p{padding:8px}.cards article{padding:12px}}
+
+.thanks-slide{text-align:center;align-items:center}
+.slide.thanks-slide h2{font-size:clamp(36px,5vw,76px);margin:0}
+.thanks-logos{display:flex;align-items:center;justify-content:center;gap:clamp(28px,5vw,80px);margin-top:7vh;width:100%}
+.thanks-logos img{display:block;height:clamp(45px,9vh,100px);max-width:40%;object-fit:contain}
+.controls .brand{display:block;min-width:0;font-size:clamp(9px,.8vw,11px);letter-spacing:.03em;line-height:1.35}
+.controls>div{flex-shrink:0}
+@media screen and (max-width:700px){.controls .brand{font-size:9px}.controls .brand span{display:block}.controls{gap:8px}.controls>div{gap:4px}}
+.lantern-simulation-title,.lantern-simulation-sequence.fragment{display:none}
+.lantern-simulation-sequence.visible{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:28px;align-items:center;transform:none}
+.lantern-setup-slide:has(.lantern-simulation-sequence.visible) .lantern-setup-overview,
+.lantern-setup-slide:has(.lantern-simulation-sequence.visible) .lantern-experiment-title{display:none}
+.lantern-setup-slide:has(.lantern-simulation-sequence.visible) .lantern-simulation-title{display:inline}
+.lantern-mesh-figure{margin:0;min-width:0;background:white;border:1px solid var(--line);border-radius:14px;padding:10px}
+.lantern-mesh-figure img{display:block;width:100%;height:55vh;object-fit:contain;border-radius:8px}
+.lantern-mesh-figure figcaption{text-align:center;font-size:14px;color:var(--ink);margin-top:8px}
+.lantern-net-count{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-top:12px;padding:10px;background:#e9f3f6;border-radius:8px;font-size:clamp(13px,1.1vw,17px);color:var(--ink)}
+.lantern-net-count strong{flex-basis:100%;text-align:center}
+.lantern-simulation-strategy .load-path{margin:0}
+.lantern-simulation-strategy .load-path li{padding-bottom:12px}
+.lantern-simulation-strategy .load-path p{font-size:clamp(13px,1.1vw,17px);line-height:1.4;margin:5px 0 0;color:var(--muted)}
+.lantern-pair-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.lantern-pair-table caption{text-align:left;font-weight:600;padding:6px 0}
+.lantern-pair-table th,.lantern-pair-table td{padding:4px 14px;text-align:center;border-bottom:1px solid var(--line)}
+.lantern-pair-table thead{background:#e9f3f6}
+@media screen and (max-width:800px){.lantern-simulation-sequence.visible{grid-template-columns:1fr}.lantern-mesh-figure img{height:35vh}}
+@media print{.lantern-simulation-sequence.fragment{display:grid;opacity:1;break-before:page}.lantern-setup-slide .lantern-setup-overview{display:grid!important}.lantern-setup-slide .lantern-experiment-title{display:inline!important}.lantern-simulation-title{display:none!important}}
+
+/* Fit the validation setup to the available window height, not just its width.
+   The results sequence retains its own layout. */
+@media screen and (min-width:701px) and (max-height:900px){
+  .validation-slide:not(:has(.validation-results.visible)){padding:6vh 7vw 5vh}
+  .validation-slide:not(:has(.validation-results.visible)) .eyebrow{margin:0 0 8px}
+  .validation-slide:not(:has(.validation-results.visible)) h2{font-size:clamp(26px,4.5vh,42px);margin:0 0 12px}
+  .validation-setup{gap:8px 22px}
+  .validation-setup-schema{padding:8px}
+  .validation-setup .validation-figures img{height:clamp(140px,calc(100svh - 420px),340px)}
+  .validation-setup .validation-figures figcaption{font-size:13px;margin-top:4px}
+  .validation-facts .load-path li{padding-bottom:10px}
+  .validation-facts .load-path strong{font-size:16px}
+  .validation-facts .load-path p{font-size:14px;line-height:1.35}
+  .validation-math{grid-template-columns:minmax(0,1.2fr) max-content minmax(0,1fr);gap:12px;padding-top:2px}
+  .validation-math>p{font-size:14px;line-height:1.35;padding:10px 12px}
+  .validation-net-table{font-size:12px}
+  .validation-net-table caption{padding:4px 0}
+  .validation-net-table th,.validation-net-table td{padding:4px}
+}
+/* Very small windows remain readable through scrolling instead of clipping. */
+@media screen and (max-height:600px), screen and (max-width:700px){
+  .validation-slide:not(:has(.validation-results.visible)){justify-content:flex-start;overflow:visible}
+}
+/* Shared type scale: validation setup is the reference for every content slide.
+   Never scale a whole slide: doing so changes the apparent font sizes. */
+@media screen{
+  :root{--deck-title:clamp(26px,4.5vh,42px);--deck-heading:16px;--deck-body:14px;--deck-caption:13px;--deck-table:12px}
+  #deck .slide:not(.cover){font-size:var(--deck-body)}
+  #deck .slide:not(.cover) h2{font-size:var(--deck-title);line-height:1.15}
+  #deck .slide h3,#deck .slide h4,#deck .slide .load-path strong{font-size:var(--deck-heading);line-height:1.3}
+  #deck .slide p,#deck .slide .lead,#deck .slide .note,#deck .slide .lantern-net-count{font-size:var(--deck-body);line-height:1.4}
+  #deck .slide figcaption{font-size:var(--deck-caption);line-height:1.35}
+  #deck .slide table,#deck .slide table caption{font-size:var(--deck-table);line-height:1.35}
+  #deck .slide .eyebrow{font-size:12px;line-height:1.3}
+  #deck .slide .fouling-equation{font-size:18px}
+  .slide.validation-slide.active{height:auto;min-height:calc(100svh - 65px);padding:6vh 7vw 5vh;overflow:visible}
+  .validation-results-figures figure:nth-child(-n+2) img{height:24vh}
+  .validation-results-figures figure:nth-child(3) img{height:50vh}
+}

@@ -1,0 +1,7 @@
+/* Decorative illustration inspired by Medium; not simulation data. */
+.cover{background-image:linear-gradient(90deg,rgba(247,250,252,.96) 0%,rgba(247,250,252,.88) 35%,rgba(247,250,252,.15) 65%,transparent 100%),url('assets/medium-background.png');background-size:cover;background-position:center,calc(50% + 5vw) center;background-repeat:no-repeat;background-color:var(--paper)}
+.cover h1{max-width:60%;font-size:clamp(30px,3.7vw,58px)}
+.cover .logos{padding:12px 18px;background:rgba(255,255,255,.86);border-radius:12px}
+.cover .cover-bottom{padding:15px 20px;background:rgba(255,255,255,.91);border-radius:12px}
+@media(max-width:700px){.cover{background-image:linear-gradient(rgba(247,250,252,.88),rgba(247,250,252,.88)),url('assets/medium-background.png')}.cover h1{max-width:100%}.cover .logos{padding:12px}}
+@media print{.cover{print-color-adjust:exact;-webkit-print-color-adjust:exact}.cover h1{font-size:30pt}}

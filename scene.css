@@ -1,0 +1,26 @@
+.scene-slide{padding-top:4vh;padding-bottom:3vh}
+#coupling-scene:has(#scene-feedback.visible) .static-flow-arrows{display:none}
+#coupling-scene .upstream-motion{display:none}
+#coupling-scene:has(#scene-feedback.visible) .upstream-motion{display:inline}
+@media(prefers-reduced-motion:no-preference){
+  #coupling-scene:has(#scene-fluid.visible):not(:has(#scene-area.visible)) .upstream-motion{display:inline}
+  #coupling-scene:has(#scene-fluid.visible):not(:has(#scene-area.visible)) .static-flow-arrows{display:none}
+}
+.scene-slide h2{font-size:clamp(28px,3.4vw,50px);margin-bottom:12px}
+.scene-slide .eyebrow{margin-bottom:14px}
+#coupling-scene{width:100%;max-height:65vh;display:block;background:#fff;border:1px solid var(--line);border-radius:15px}
+#coupling-scene text{font-family:'Segoe UI',sans-serif;fill:#172e40;font-size:15px}
+#coupling-scene .formula{font-family:'Cambria Math',Cambria,serif;font-size:22px}
+#coupling-scene .step-title{font-size:17px;font-weight:650}
+#coupling-scene .small{font-size:13px;fill:#5d7282}
+#coupling-scene .fragment{transform:none}
+#coupling-scene .fragment.visible .zoom-area{transform-origin:425px 250px;animation:networkZoom .8s ease-out both}
+#coupling-scene:has(#scene-feedback.visible) .zoom-detail,#coupling-scene:has(#scene-feedback.visible) .zoom-forces,#coupling-scene:has(#scene-feedback.visible) .zoom-interpolation,#coupling-scene:has(#scene-feedback.visible) .zoom-area{display:none}
+@keyframes networkZoom{from{opacity:0;transform:scale(.22)}to{opacity:1;transform:scale(1)}}
+#coupling-scene:has(#scene-feedback.visible) .triangle-detail{display:none}
+#coupling-scene:has(#scene-feedback.visible) .formula-card{display:none}
+.scene-step-status{font-size:14px;color:var(--blue);font-weight:600;margin:0 0 8px;min-height:20px}
+@media(prefers-reduced-motion:reduce){#coupling-scene .fragment.visible .zoom-area{animation:none}}
+.scene-note{font-size:clamp(11px,1vw,15px);color:var(--muted);line-height:1.5;margin:12px 0 0}
+@media(max-width:700px){#coupling-scene{min-height:320px}.scene-slide{padding-left:2vw;padding-right:2vw}}
+@media print{#coupling-scene{max-height:135mm}.scene-note{font-size:9pt}}

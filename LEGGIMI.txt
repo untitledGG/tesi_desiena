@@ -1,0 +1,29 @@
+PRESENTAZIONE TESI - GITHUB PAGES
+
+Cartella autonoma: contiene soltanto la presentazione e le risorse utilizzate.
+Aprire index.html per provarla localmente. Non serve compilazione.
+
+PUBBLICAZIONE
+1. Creare un repository su GitHub (pubblico per GitHub Free).
+2. Caricare IL CONTENUTO di questa cartella nella radice del repository:
+   index.html deve essere alla radice, non dentro PRESENTAZIONE_GITHUB.
+   Conservare assets/ e images/ e includere .nojekyll.
+3. In Settings > Pages scegliere Deploy from a branch.
+4. Selezionare main e /(root), poi Save.
+5. Attendere il deployment: il link viene mostrato in Settings > Pages.
+   Normalmente: https://NOMEUTENTE.github.io/NOMEREPOSITORY/
+
+COMANDI
+Freccia destra / spazio: sequenza successiva.
+Freccia sinistra: sequenza precedente. F: schermo intero.
+
+Questa e' una copia: le modifiche alla presentazione originale non vengono
+sincronizzate automaticamente. Ricaricare i file aggiornati per pubblicarle.
+
+ATTENZIONE
+La pubblicazione rende visibili immagini, screenshot e contenuti della tesi.
+Verificare le autorizzazioni per materiali sperimentali e loghi prima di pubblicare.
+Gli screenshot possono contenere percorsi locali e nomi utente visibili.
+
+Guida ufficiale:
+https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
