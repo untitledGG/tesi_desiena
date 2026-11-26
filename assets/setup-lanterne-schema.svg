@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+<title id="title">Setup sperimentale delle lanterne, bottom free</title><desc id="desc">Carrello in moto verso sinistra sopra una vasca con acqua ferma. Lanterna sospesa con estremità inferiore libera e inclinazione rispetto alla verticale. Schema non in scala.</desc>
+<rect width="1000" height="620" fill="white"/>
+<g stroke="#9bafbd" stroke-width="1.5" stroke-linejoin="round">
+<path d="M70 540 H780 L930 450 H220 Z" fill="#edf5f8"/>
+<path d="M220 450 H930 V210 H220 Z" fill="#f3f7fa"/>
+<path d="M70 300 H780 L930 210 M70 300 L220 210 M70 300 V540 M780 300 V540 M930 210 V450 M220 210 V450" fill="none"/>
+<path d="M70 280 H780 M220 190 H930" stroke="#8298a7" stroke-width="4"/>
+<path d="M320 275 H530 L680 185 H470 Z" fill="#e2f1f6" stroke="#007d9b" stroke-width="2"/>
+</g>
+<g fill="#172e40"><circle cx="330" cy="278" r="9"/><circle cx="520" cy="278" r="9"/><circle cx="480" cy="188" r="9"/><circle cx="670" cy="188" r="9"/></g>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 0;-3 0;3 0;-6 0;6 0;-10 0;10 0;-14 0;14 0;-18 0;18 0;-22 0;22 0;-22 0;22 0;-22 0;22 0;0 0" keyTimes="0;.12;.20;.28;.35;.42;.48;.54;.59;.64;.68;.72;.755;.79;.82;.85;.88;.91;1" dur="14s" repeatCount="indefinite"/>
+<path d="M350 142 H205" stroke="#007d9b" stroke-width="4"/><path d="M193 142 l18 -7 v14Z" fill="#007d9b"/>
+</g>
+<!-- Relative flow in the carriage frame; not acceleration of the tank water. -->
+<g fill="#007d9b" stroke="#007d9b" stroke-width="2.5" opacity="0">
+<animate attributeName="opacity" values="0;0;.8;.8;0" keyTimes="0;.12;.35;.88;1" dur="14s" repeatCount="indefinite"/>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;0 0;15 0;60 0;160 0;300 0;0 0" keyTimes="0;.12;.25;.40;.60;.88;1" dur="14s" repeatCount="indefinite"/>
+<path d="M195 420 h55 m-10 -5 l10 5 -10 5 M215 455 h55 m-10 -5 l10 5 -10 5 M235 490 h55 m-10 -5 l10 5 -10 5" fill="none"/>
+</g>
+</g>
+<circle cx="500" cy="230" r="6" fill="#007d9b" stroke="white" stroke-width="2"/>
+<path d="M500 230 V326" fill="none" stroke="#172e40" stroke-width="3"/>
+<rect x="491" y="299" width="18" height="20" rx="3" fill="#172e40"/>
+<path d="M500 326 V510" stroke="#9bafbd" stroke-width="1.5" stroke-dasharray="6 6"/>
+<g transform="translate(500 326)"><g stroke="#c76b2b" stroke-width="1.6">
+<animateTransform attributeName="transform" type="rotate" values="0;0;-8;-24;-48;-48;0" keyTimes="0;.12;.30;.50;.72;.88;1" dur="14s" repeatCount="indefinite"/>
+<path d="M-25 0 Q0 -12 25 0 V175 Q0 187 -25 175 Z" fill="#fbe9d8"/><ellipse cx="0" cy="0" rx="25" ry="7" fill="none"/><ellipse cx="0" cy="25" rx="25" ry="7" fill="none"/><ellipse cx="0" cy="50" rx="25" ry="7" fill="none"/><ellipse cx="0" cy="75" rx="25" ry="7" fill="none"/><ellipse cx="0" cy="100" rx="25" ry="7" fill="none"/><ellipse cx="0" cy="125" rx="25" ry="7" fill="none"/><ellipse cx="0" cy="150" rx="25" ry="7" fill="none"/><ellipse cx="0" cy="175" rx="25" ry="7" fill="none"/><path d="M-18 0 V175" opacity=".55"/><path d="M-9 0 V175" opacity=".55"/><path d="M0 0 V175" opacity=".55"/><path d="M9 0 V175" opacity=".55"/><path d="M18 0 V175" opacity=".55"/></g>
+<g><animateTransform attributeName="transform" type="rotate" values="0;0;-8;-24;-48;-48;0" keyTimes="0;.12;.30;.50;.72;.88;1" dur="14s" repeatCount="indefinite"/><path d="M0 0 V210" fill="none" stroke="#172e40" stroke-width="1.8" stroke-dasharray="7 5"/></g></g>
+<!-- Arc length r*alpha follows the same angle and timing as the lantern. -->
+<g transform="translate(500 326)">
+<circle r="60" fill="none" stroke="#007d9b" stroke-width="2.5" transform="rotate(90) scale(1 -1)" stroke-dasharray="0 377">
+<animate attributeName="stroke-dasharray" values="0 377;0 377;8.37758 377;25.13274 377;50.26548 377;50.26548 377;0 377" keyTimes="0;.12;.30;.50;.72;.88;1" dur="14s" repeatCount="indefinite"/>
+</circle>
+<g>
+<animateTransform attributeName="transform" type="rotate" values="0;0;-4;-12;-24;-24;0" keyTimes="0;.12;.30;.50;.72;.88;1" dur="14s" repeatCount="indefinite"/>
+<text x="0" y="84" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="19" fill="#007d9b" stroke="white" stroke-width="4" paint-order="stroke">α</text>
+</g>
+</g>
+<g font-family="Segoe UI, sans-serif" fill="#172e40" font-size="19">
+<text x="196" y="117" fill="#007d9b" font-weight="600">Moto del carrello</text>
+<text x="700" y="110">Carrello di traino</text>
+<text x="700" y="350">Sospensione centrale</text>
+<text x="700" y="377">con trasduttore</text>
+<text x="680" y="495">Estremità libera</text>
+<text x="95" y="365">Acqua ferma nella vasca</text>
+<text x="95" y="390" font-size="15" fill="#007d9b">Frecce: flusso relativo al carrello</text>
+<text x="85" y="590" font-size="15" fill="#5d7282">Riferimento solidale al carrello · animazione qualitativa, non dati sperimentali</text>
+</g>
+<g fill="none" stroke="#9bafbd" stroke-width="1.3"><path d="M690 105 H650 L600 190"/><path d="M688 355 H640 L509 309"/></g>
+</svg>
