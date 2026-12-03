@@ -1,4 +1,9 @@
 .scene-slide{padding-top:4vh;padding-bottom:3vh}
+#coupling-scene .field-rans-summary{display:none}
+#coupling-scene:has(#scene-area.visible) .field-rans-card{display:none}
+#coupling-scene:not(:has(#scene-area.visible)) #scene-net>.formula-card{display:none}
+#coupling-scene:has(#scene-area.visible) .intro-exchange-loop{display:none}
+#coupling-scene .rans-momentum{font-family:'Cambria Math',Cambria,serif;font-size:19px}
 #coupling-scene:has(#scene-feedback.visible) .static-flow-arrows{display:none}
 #coupling-scene .upstream-motion{display:none}
 #coupling-scene:has(#scene-feedback.visible) .upstream-motion{display:inline}

@@ -46,6 +46,9 @@
   // 1: fluid volume, floor and rear grid.
   const fluid=group();
   fluid.setAttribute('id','scene-fluid');
+  // The domain is the initial state: no empty sequence 0.
+  fluid.classList.remove('fragment');
+  fluid.classList.add('visible');
   el('polygon',{points:[p(0,0,0),p(560,0,0),p(560,210,0),p(0,210,0)].map(v=>v.join(',')).join(' '),fill:'#edf5f8'},fluid);
   for(let x=0;x<=560;x+=40){line(fluid,p(x,0,0),p(x,210,0));line(fluid,p(x,210,0),p(x,210,230));}
   for(let y=0;y<=210;y+=30)line(fluid,p(0,y,0),p(560,y,0));
@@ -56,7 +59,17 @@
   const staticFlow=el('g',{class:'static-flow-arrows'},fluid);
   for(const y of [35,105,175])for(const z of [60,130,200])line(staticFlow,p(10,y,z),p(105,y,z),'#007d9b',2.5,'sc-blue');
   txt(fluid,80,485,'Dominio euleriano · u, p');
-  label(fluid,42,'01  Campo di moto','∇ · u = 0','Navier–Stokes sul dominio CFD');
+  const fieldCard=el('g',{class:'formula-card field-rans-card'},fluid);
+  el('rect',{x:817,y:19,width:362,height:205,rx:9,fill:'#f3f7fa'},fieldCard);
+  txt(fieldCard,834,42,'• Campo di moto · RANS','step-title');
+  txt(fieldCard,834,70,'Conservazione della massa','small');
+  txt(fieldCard,834,98,'∇ · ū = 0','formula');
+  txt(fieldCard,834,128,'Conservazione della quantità di moto','small');
+  txt(fieldCard,834,157,'Dū/Dt = −∇p̄/ρ + ν∇²ū − ∇·R + g','rans-momentum');
+  txt(fieldCard,834,191,'R = media di u′ ⊗ u′ · tensioni di Reynolds','small');
+  txt(fieldCard,834,212,'ū, p̄: campi medi · forma non stazionaria','small');
+  label(fluid,42,'01  Campo di moto · RANS','∇ · ū = 0','');
+  fluid.lastElementChild.classList.add('field-rans-summary');
   // 2: numerical screen within the fluid; physical mesh inset.
   const net=group();
   net.setAttribute('id','scene-net');
@@ -64,15 +77,13 @@
   for(let y=0;y<=210;y+=42)line(net,p(280,y,0),p(280,y,230),'#c76b2b',1.7);
   for(let z=0;z<=230;z+=46)line(net,p(280,0,z),p(280,210,z),'#c76b2b',1.7);
   for(let y=0;y<=210;y+=42)for(let z=0;z<=230;z+=46){const a=p(280,y,z);el('circle',{cx:a[0],cy:a[1],r:3,fill:'#c76b2b'},net);}
-  label(net,128,'02  Rete: nodi ed elementi','Sₙ = A_solida,proj / A_pannello','Geometria, solidità e diametro dei fili');
-  const coefficients=group();
-  coefficients.setAttribute('id','scene-coefficients');
-  label(coefficients,214,'• Effetto della solidità','Re = f(Sₙ, …)   C_D = g(Sₙ, Re, θ)','Sₙ influisce su Reynolds e drag del pannello');
+  label(net,42,'02  Rete: nodi ed elementi','Sₙ = A_solida,proj / A_pannello','Geometria, solidità e diametro dei fili');
 
   // Internal node and its four adjacent screen contributions, regular planar case.
   const area=group();
   area.setAttribute('id','scene-area');
-  label(area,300,'03  Velocità nel nodo della rete','Uᵢ = ℐ[u](Xᵢ)','Interpolazione del campo CFD nella posizione i');
+  label(area,128,'• Effetto della solidità','Re = f(Sₙ, …)   C_D = g(Sₙ, Re, θ)','Sₙ influisce su Reynolds e drag del pannello');
+  label(area,214,'03  Velocità nel nodo della rete','Uᵢ = ℐ[u](Xᵢ)','Interpolazione del campo CFD nella posizione i');
   const areaDetail=el('g',{class:'zoom-area'},area);
   el('rect',{x:25,y:12,width:770,height:535,rx:14,fill:'white',stroke:'#dce6ed','stroke-width':2},areaDetail);
   txt(areaDetail,50,44,'ZOOM SULLA RETE · a quale superficie si applica il carico?','step-title');
@@ -102,7 +113,7 @@
   el('rect',{x:45,y:431,width:720,height:77,rx:8,fill:'#fff8ee'},zoomForces);
   txt(zoomForces,62,458,'ΔF_D,s = ½ ρ A_s U_c,ᵢ² C_D,s','formula');
   txt(zoomForces,62,489,'Contributi screen → forze nodali → risultante sulla rete','step-title');
-  label(force,386,'04  Calcolo, non interpolazione','ΔF_D,s = ½ ρ A_s U_c,ᵢ² C_D,s','U_c,ᵢ: velocità dopo la correzione del modello');
+  label(force,300,'04  Calcolo, non interpolazione','ΔF_D,s = ½ ρ A_s U_c,ᵢ² C_D,s','U_c,ᵢ: velocità dopo la correzione del modello');
   // A distinct path: surface quadrature for the force acting on the CFD.
   // Each frame replaces the previous zoom, avoiding overlapping explanations.
   // Same projection, extent and nodes as the preceding network zoom.
@@ -202,6 +213,11 @@
   el('polygon',{points:'306,63 282,58 299,41',fill:'#007d9b'},loop);
   el('path',{d:'M306 164 C251 222 130 222 80 174',fill:'none',stroke:'#c76b2b','stroke-width':3.4},loop);
   el('polygon',{points:'73,164 96,177 77,188',fill:'#c76b2b'},loop);
+  // Reuse the same exchange diagram in sequence 2, below the RANS equations.
+  const introLoop=loop.cloneNode(true);
+  introLoop.setAttribute('class','intro-exchange-loop');
+  introLoop.setAttribute('transform','translate(785 270)');
+  net.appendChild(introLoop);
   for(const y of [55,140])for(const z of [65,150]){
     const point=p(280,y,z);
     el('circle',{cx:point[0],cy:point[1],r:4,fill:'#7755a3'},feedback);
@@ -227,6 +243,7 @@
   // Dots on the two feedback arrows make their direction explicit.
   const loopPaths=[...loop.querySelectorAll('path')];
   const loopDots=loopPaths.map((path,i)=>({path,length:path.getTotalLength(),dot:el('circle',{r:5,fill:i?'#c76b2b':'#007d9b',opacity:0},loop)}));
+  const introLoopDots=[...introLoop.querySelectorAll('path')].map((path,i)=>({path,length:path.getTotalLength(),dot:el('circle',{r:5,fill:i?'#c76b2b':'#007d9b',opacity:0},introLoop)}));
   txt(feedback,80,516,'Scia e fluttuazioni turbolente: schema qualitativo, non risultati CFD','small');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let animationId=0,lastTime=0,elapsed=0;
@@ -263,7 +280,7 @@
       shaft.setAttribute('stroke',color);head.setAttribute('fill',color);
       dot.setAttribute('opacity',Math.min(1,t*15,(1-t)*15)*.85);
     });
-    loopDots.forEach(({path,length,dot},i)=>{
+    [...loopDots,...introLoopDots].forEach(({path,length,dot},i)=>{
       const pt=path.getPointAtLength(((elapsed/3+i*.5)%1)*length);
       dot.setAttribute('cx',pt.x);dot.setAttribute('cy',pt.y);dot.setAttribute('opacity',1);
     });
@@ -275,14 +292,13 @@
     }else{
       cancelAnimationFrame(animationId);animationId=0;lastTime=0;
       tracers.forEach(({dot})=>dot.setAttribute('opacity',0));
-      loopDots.forEach(({dot})=>dot.setAttribute('opacity',0));
+      [...loopDots,...introLoopDots].forEach(({dot})=>dot.setAttribute('opacity',0));
     }
   }
   const animationObserver=new MutationObserver(syncAnimation);
   animationObserver.observe(feedback,{attributes:true,attributeFilter:['class']});
   animationObserver.observe(fluid,{attributes:true,attributeFilter:['class']});
   animationObserver.observe(net,{attributes:true,attributeFilter:['class']});
-  animationObserver.observe(coefficients,{attributes:true,attributeFilter:['class']});
   animationObserver.observe(area,{attributes:true,attributeFilter:['class']});
   animationObserver.observe(svg.closest('.slide'),{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',syncAnimation);

@@ -11,8 +11,8 @@ function render() {
   const scene = document.querySelector('#coupling-scene');
   if (scene) {
     const steps = [...scene.querySelectorAll('.fragment')];
-    const shown = steps.filter(step => step.classList.contains('visible')).length;
-    document.querySelector('#scene-step-status').textContent = `Sequenza ${shown} / ${steps.length}`;
+    const shown = 1 + steps.filter(step => step.classList.contains('visible')).length;
+    document.querySelector('#scene-step-status').textContent = `Sequenza ${shown} / ${steps.length + 1}`;
   }
   document.querySelector('#bar').style.width = `${(current + 1) / slides.length * 100}%`;
   document.querySelector('#prev').disabled = current === 0 && !fragments().some(f => f.classList.contains('visible'));

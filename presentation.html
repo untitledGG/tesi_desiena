@@ -11,7 +11,9 @@
   <link rel="stylesheet" href="scene.css">
   <link rel="stylesheet" href="presentation-theme.css">
   <script src="scene.js" defer></script>
+  <script src="readability.js" defer></script>
   <script src="slides.js" defer></script>
+  <link rel="stylesheet" href="readability.css">
 </head>
 <body>
   <main id="deck" aria-label="Presentazione della tesi">
@@ -68,11 +70,11 @@
           <p><b>Modellazione della turbolenza</b><br><b>URANS k–ω:</b> modella l’effetto medio delle fluttuazioni turbolente.<br><b>LES WALE:</b> risolve i grandi vortici e modella quelli sotto griglia.</p>
           <table class="validation-net-table">
             <caption>Reti 0,50 × 0,50 m · S<sub>n</sub> = 0,091</caption>
-            <thead><tr><th scope="col">Rete</th><th scope="col">Maglie/lato</th><th scope="col">Passo [mm]</th><th scope="col">Diametro [mm]</th></tr></thead>
+            <thead><tr><th scope="col">Rete</th><th scope="col">Maglie/lato</th><th scope="col">Passo [mm]</th><th scope="col">Diametro [mm]</th><th scope="col">Celle impostate</th></tr></thead>
             <tbody>
-              <tr><th scope="row">S9<sub>a</sub></th><td>7,5</td><td>66,55</td><td>3,10</td></tr>
-              <tr><th scope="row">S9<sub>b</sub></th><td>5</td><td>100,00</td><td>4,66</td></tr>
-              <tr><th scope="row">S9<sub>c</sub></th><td>3</td><td>166,67</td><td>7,76</td></tr>
+              <tr><th scope="row">S9<sub>a</sub></th><td>7,5</td><td>66,55</td><td>3,10</td><td>351.000</td></tr>
+              <tr><th scope="row">S9<sub>b</sub></th><td>5</td><td>100,00</td><td>4,66</td><td>351.000</td></tr>
+              <tr><th scope="row">S9<sub>c</sub></th><td>3</td><td>166,67</td><td>7,76</td><td>351.000</td></tr>
             </tbody>
           </table>
           <p><b>Grandezza di confronto</b><br>F̄<sub>D</sub> = (1/T) ∫<sub>t₀</sub><sup>t₀+T</sup> F<sub>D</sub>(t) dt<br>TST: selezione della coda a regime</p>
@@ -150,7 +152,6 @@
             <li><strong>Solidità equivalente</strong><div class="fouling-equation">S<sub>eff</sub> ≈ S<sub>net</sub> + f (1 − S<sub>net</sub>)</div><p>Spugna localmente piena, distribuita senza preferenza tra fili e aperture.</p></li>
           </ol>
           <table class="fouling-table"><caption>Pannelli laterali · S<sub>net</sub> = 0,246</caption><thead><tr><th>Caso</th><th>Copertura f</th><th>S<sub>eff</sub></th></tr></thead><tbody><tr><th>Clean</th><td>0%</td><td>0,246</td></tr><tr><th>Medium</th><td>11,58%</td><td>0,333</td></tr><tr><th>Heavily</th><td>28%</td><td>0,457</td></tr></tbody></table>
-          <p class="fouling-small">Pannelli quadrati senza spugna: S = 0,445 invariata. Meshless è mostrata nella foto, ma non inclusa nei tre casi CFD.</p>
         </div>
       </div>
     </section>
@@ -203,18 +204,27 @@
           <figure><h3>Heavily Fouled</h3><img src="images/F_D(vel)_heavily.png" alt="Confronto del drag numerico e sperimentale Heavily Fouled"></figure>
         </div>
         <ol class="load-path results-reading"><li><strong>Trend del drag riprodotto</strong><p>Il carico cresce con la velocità. Nel caso Heavily Fouled la sovrastima è più marcata alla velocità maggiore.</p></li><li><strong>Confronto caso per caso</strong><p>Ogni punto usa l’inclinazione sperimentale corrispondente: le differenze non dipendono dalla sola solidità.</p></li></ol>
-        <p class="results-caveat">Barre CFD: indicatore combinato TST e margine operativo di refinement. Barre REF: scenario strumentale. Non rappresentano una copertura complessiva dimostrata al 95%.</p>
       </div>
     </section>
 
 
     <section class="slide closing" aria-labelledby="s7">
       <p class="eyebrow">10 / Sintesi e prospettive</p>
-      <h2 id="s7">Dalla stima del carico<br>al progetto offshore.</h2>
+      <h2 id="s7">Conclusioni e limiti dello studio</h2>
+      <div class="conclusions-layout">
+      <div><h3>Risultati e applicazioni</h3>
       <ol class="load-path conclusion-points">
         <li class="fragment"><strong>La CFD riproduce le principali tendenze del carico</strong><p>Il drag cresce con la velocità e, nei casi analizzati con i rispettivi assetti sperimentali, con il livello di fouling. Il confronto è più favorevole per Clean e Medium; resta una sovrastima per Heavily alle velocità maggiori.</p></li>
-        <li class="fragment"><strong>Una base per il dimensionamento, con limiti espliciti</strong><p>Le stime dei carichi possono alimentare i modelli di ormeggio e supportare scelte più sicure ed efficienti. Restano da consolidare la convergenza della mesh e il bilancio d’incertezza: i risultati sostengono un confronto di tendenza e sensibilità, non una validazione definitiva.</p></li>
+        <li class="fragment"><strong>Una base per il dimensionamento</strong><p>Le stime dei carichi possono alimentare i modelli di ormeggio. I risultati sostengono un confronto di tendenza e sensibilità, non una validazione definitiva.</p></li>
       </ol>
+      </div>
+      <div><h3>Limiti e sviluppi futuri</h3>
+      <ol class="load-path study-limits">
+        <li class="fragment"><strong>Rete fissa e rigida</strong><p>Il modello impone l’assetto della rete; la rete reale è deformabile e presenta fili elastici. Restano da valutare deformazioni e accoppiamento fluido–struttura.</p></li>
+        <li class="fragment"><strong>Convergenza da approfondire</strong><p>L’errore residuo di discretizzazione non è dimostrato. Servono verifiche dedicate, distinguendo gli effetti della griglia CFD e della discretizzazione della rete.</p></li>
+        <li class="fragment"><strong>Rappresentazione del biofouling</strong><p>La stima tramite frazione di pixel e solidità non descrive completamente geometria tridimensionale, rugosità e distribuzione della crescita. Occorre uno studio dedicato, anche con biofouling reale.</p></li>
+      </ol>
+      </div></div>
     </section>
     <section class="slide thanks-slide" aria-labelledby="thanks-title">
       <h2 id="thanks-title">Grazie per l’attenzione</h2>
